@@ -1,0 +1,103 @@
+{
+  "method": "LIF-CoT",
+  "former_working_name": "CocoMind",
+  "core_files": {
+    "__init__.py": {
+      "research_sha256": "65af6040516ea0e97e6afa0f90b6a0d8652ca641ed1a31072cd035080ae00ca5",
+      "release_sha256": "7b1f5beb406d815677e011c0635a8a5cf657633fefb5946fe3ccff1194b3c2e3"
+    },
+    "benchmark_data.py": {
+      "research_sha256": "9ed369ec12de7d549c40af5eaf5853ff6cf73238e48e2061d6da73ff337afe71",
+      "release_sha256": "3f775f135ab5bb075335a5dd17b1ebabae550cfd17b01cfddd58386e1f67d0da"
+    },
+    "benchmark_scoring.py": {
+      "research_sha256": "05d0e589dfd46f421be9b78e35be4273ce868ff92d40177cc47a30cf9dd04e8f",
+      "release_sha256": "62eb0ecc3a0950d37cf7c58c6fc0f75f65758dc64f7cc61d915ffa3248cf5185"
+    },
+    "cli.py": {
+      "research_sha256": "cb9f4a6eb352d5b4e2ee1eb1a89473f2a4e2b1602e38ce7c22af12abfade8402",
+      "release_sha256": "cf320151618156ab4f102e979e5f1341c0cf3087b757a50352dcd721541943be"
+    },
+    "cost.py": {
+      "research_sha256": "477ee7af5f94b721549f72ae8374b653b75b968c0be0a5c6815b0250ed9b4f3f",
+      "release_sha256": "477ee7af5f94b721549f72ae8374b653b75b968c0be0a5c6815b0250ed9b4f3f"
+    },
+    "data.py": {
+      "research_sha256": "a914ae0c91bc7e88997469148bb36f51fafe98ea6d0a95bd96ed059a4060d2f5",
+      "release_sha256": "a914ae0c91bc7e88997469148bb36f51fafe98ea6d0a95bd96ed059a4060d2f5"
+    },
+    "evaluation.py": {
+      "research_sha256": "cec52e3ddba59d06bfc4ec6dddbb01515373268617ad030617dd62339706cecc",
+      "release_sha256": "afed9ab350df061975ddfae78d9f2d99278901484d7d972a7aa1d21eae95d51d"
+    },
+    "models/__init__.py": {
+      "research_sha256": "039089648a7d91ebffc26f5f7e7d4fa4ca0e67eafcff3df07c93c12ca9fd405c",
+      "release_sha256": "039089648a7d91ebffc26f5f7e7d4fa4ca0e67eafcff3df07c93c12ca9fd405c"
+    },
+    "models/backbone.py": {
+      "research_sha256": "c20b3a6d1b6506762f6f1ecf7c1fdeb371a859e7366aafd4aa7afd14a9838844",
+      "release_sha256": "c20b3a6d1b6506762f6f1ecf7c1fdeb371a859e7366aafd4aa7afd14a9838844"
+    },
+    "models/hybrid.py": {
+      "research_sha256": "eaecdb8513d6e438f0c807da3261e612ca6ed82a15794fbe7ec0cd79995051f6",
+      "release_sha256": "eaecdb8513d6e438f0c807da3261e612ca6ed82a15794fbe7ec0cd79995051f6"
+    },
+    "models/implicit.py": {
+      "research_sha256": "5e2dd129efbb5163c6c8e7fe58fb88f692f3e13ab58ba7793ee163f5c5cb48e6",
+      "release_sha256": "5e2dd129efbb5163c6c8e7fe58fb88f692f3e13ab58ba7793ee163f5c5cb48e6"
+    },
+    "models/official_coconut.py": {
+      "research_sha256": "697acd602eba9b8206a1a3a747cdc3428d64b145397b917ca5a0ec161b803562",
+      "release_sha256": "389efc66e272005cc5547bd383cecc35b9f58b26027890e42cdecc6350b66697"
+    },
+    "orchestrator.py": {
+      "research_sha256": "2e60e1b8be5d71339bdd6f1052b6b3d202c2c2713f0600e3924d056a46854b5c",
+      "release_sha256": "90c9d7dcbfb30e90b975606652b9a6735ed2687106fc1af7f5d93f7fae24e3b7"
+    },
+    "report.py": {
+      "research_sha256": "4f9c80061ccecb50458b09c4facb3a9789dd6ab4641fcecd20fcab9fb53c29c3",
+      "release_sha256": "4f9c80061ccecb50458b09c4facb3a9789dd6ab4641fcecd20fcab9fb53c29c3"
+    },
+    "runtime.py": {
+      "research_sha256": "e9bb1cacf624f4c6fbf741c5f2efd56eab9d025850b0543cd01c8b974edec631",
+      "release_sha256": "e9bb1cacf624f4c6fbf741c5f2efd56eab9d025850b0543cd01c8b974edec631"
+    },
+    "training/__init__.py": {
+      "research_sha256": "623cd6872c5fde5ba30f50152c239b489fb19b8ccfd8d1126358f6e1d8574cb4",
+      "release_sha256": "623cd6872c5fde5ba30f50152c239b489fb19b8ccfd8d1126358f6e1d8574cb4"
+    },
+    "training/engine.py": {
+      "research_sha256": "fd57e3f389f2606c6b248ce02c0ebfdadd2b28a78fe99ba706e11780df6821d6",
+      "release_sha256": "fd57e3f389f2606c6b248ce02c0ebfdadd2b28a78fe99ba706e11780df6821d6"
+    },
+    "training/phase1.py": {
+      "research_sha256": "3a170ef5db22f77885ea7d4584eb0bcf9b6b4faf9dd651929aa8a49193d7297e",
+      "release_sha256": "3a170ef5db22f77885ea7d4584eb0bcf9b6b4faf9dd651929aa8a49193d7297e"
+    },
+    "training/phase2.py": {
+      "research_sha256": "154264a19e6d2e027eca81000902423d87d6f287b41d5785311340dc22e058fe",
+      "release_sha256": "154264a19e6d2e027eca81000902423d87d6f287b41d5785311340dc22e058fe"
+    }
+  },
+  "portability_changes": [
+    "Python import package renamed from hybrid to lif_cot.",
+    "Official Coconut reference resolved from the bundled licensed source.",
+    "Dataset paths made relative to this repository.",
+    "Public LIFCoT alias, package entry point, and relative-path data preparation.",
+    "Equivalent lint cleanup in evaluation and benchmark helpers.",
+    "Source provenance collects the public package directory and configured experiment scope."
+  ],
+  "active_training_source_modified": false,
+  "official_coconut_sha256": "489c745ecf3832b8dd1febf52e64c737468d4d07ae75bf8adcede594ba335a97",
+  "computational_ast_identical_modules": [
+    "models/hybrid.py",
+    "models/implicit.py",
+    "models/backbone.py",
+    "training/engine.py",
+    "training/phase1.py",
+    "training/phase2.py",
+    "data.py",
+    "runtime.py",
+    "cost.py"
+  ]
+}

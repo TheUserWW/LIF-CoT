@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=77", "wheel>=0.45"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lif-cot"
+version = "0.1.0"
+description = "Layerwise Injection and Feedback for continuous latent reasoning"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+license-files = ["LICENSE", "lif_cot/_vendor/LICENSE_COCONUT", "THIRD_PARTY_NOTICES.md"]
+authors = [{name = "Chenxi Wang"}]
+dependencies = [
+  "torch==2.7.1",
+  "transformers==4.36.2",
+  "tokenizers==0.15.2",
+  "numpy==2.1.3",
+  "PyYAML==6.0.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.4.2", "ruff>=0.9,<1"]
+
+[project.urls]
+Repository = "https://github.com/TheUserWW/LIF-CoT"
+Issues = "https://github.com/TheUserWW/LIF-CoT/issues"
+
+[project.scripts]
+lif-cot = "lif_cot.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["lif_cot*"]
+
+[tool.setuptools.package-data]
+"lif_cot._vendor" = ["LICENSE_COCONUT"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*.py" = ["E402"]

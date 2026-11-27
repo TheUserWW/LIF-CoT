@@ -1,0 +1,38 @@
+{
+  "implicit_cot": {
+    "repository": "https://github.com/da03/implicit_chain_of_thought",
+    "revision": "7b915935e804b27c3be60d379650dd3c311c3b2f",
+    "optional_test_files": {
+      "src/data.py": {
+        "sha256": "ed92b81a8499e23e0ec9445bc2502aa55a31103837fca85d43099e56af9035a7",
+        "bytes": 8370
+      },
+      "src/models/modeling_gpt2_implicit.py": {
+        "sha256": "f5a2d9bd45283ed3ae84921ca163b0c5f82603b61ce6e5fe4db031d99cbc794a",
+        "bytes": 24328
+      }
+    },
+    "gsm8k_files": {
+      "train_no_aug.txt": {
+        "sha256": "d4be3efa9c83b45cd7d31ba70968dd94c3b6c287d1ae2cfd42e820637ff7b506",
+        "bytes": 3387670,
+        "lfs": false
+      },
+      "valid.txt": {
+        "sha256": "04f9bddfe8ac4846571b1e2b612b289c95770b5012fdb34cc36a597b041afb87",
+        "bytes": 143419,
+        "lfs": false
+      },
+      "test.txt": {
+        "sha256": "e464efa2713fbcf423bdbfb482c543a6a086188c3d97c294b1d19a70c2a515e8",
+        "bytes": 388019,
+        "lfs": false
+      },
+      "train.txt": {
+        "sha256": "6f9a20bc1476ca65eee9bc5117c2d0582b1f1733d5148ffc0ff29cad2a9e9c6b",
+        "bytes": 87580525,
+        "lfs": true
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+# Preserve upstream baseline bytes, including its existing CRLF line endings.
+lif_cot/_vendor/coconut.py -text whitespace=cr-at-eol
+lif_cot/_vendor/LICENSE_COCONUT -text whitespace=cr-at-eol

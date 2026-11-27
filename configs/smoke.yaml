@@ -1,0 +1,45 @@
+name: lif-cot-smoke
+scope: synthetic_arithmetic_execution_test
+backbone: gpt2
+seed: 1234
+precision: bf16
+gradient_checkpointing: true
+dataset:
+  source: datasets/source/demo
+  prepared: datasets/prepared/smoke
+  candidate_pool: 100
+  train_size: 4
+  valid_size: 1
+  test_size: 1
+  max_tokens: 192
+  max_steps: 8
+training:
+  batch_size: 1
+  gradient_accumulation: 1
+  lr: 0.00005
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  checkpoint_every: 1
+  log_every: 1
+phase1:
+  delta: 2
+  mixture: lexical
+  temperature: 0.05
+  coupled_strategy: B
+  teacher_updates: 1
+  student_updates: 1
+  emulator_updates: 1
+  coupled_updates: 1
+phase2:
+  strategy: A
+  lr: 0.00001
+  adapt_updates: 0
+  max_latent_stage: 1
+  c_thought: 1
+  updates_per_stage: 1
+  terminal_stage: true
+  reset_optimizer: true
+evaluation:
+  latent_steps: [0, 1]
+  max_new_tokens: 4
+  warmup_examples: 0

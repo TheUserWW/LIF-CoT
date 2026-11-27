@@ -1,0 +1,56 @@
+name: lif-cot-gsm8k-research
+backbone: gpt2
+seed: 1234
+precision: bf16
+scope: original_full_gsm8k_research_single_seed
+gradient_checkpointing: true
+dataset:
+  source: datasets/source/gsm8k-icot
+  prepared: datasets/prepared/gsm8k-original-full-v1
+  source_mode: original_full
+  candidate_pool: 0
+  train_size: 0
+  valid_size: 0
+  test_size: 0
+  max_tokens: 1024
+  max_steps: 256
+training:
+  validation_examples: 0
+  batch_size: 1
+  gradient_accumulation: 32
+  lr: 5.0e-05
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  checkpoint_every: 218
+  log_every: 10
+  select_best_at_stage_end: true
+  early_stopping_patience: 4
+phase1:
+  delta: 2
+  mixture: lexical
+  temperature: 0.05
+  coupled_strategy: B
+  teacher_epochs: 15
+  student_epochs: 15
+  emulator_epochs: 30
+  coupled_epochs: 20
+phase2:
+  strategy: A
+  lr: 1.0e-05
+  adapt_updates: 0
+  max_latent_stage: 3
+  c_thought: 2
+  epochs: 15
+  stage_epochs: [3, 3, 3, 3, 13]
+  updates_per_stage: 0
+  terminal_stage: true
+  reset_optimizer: true
+evaluation:
+  latent_steps:
+  - 0
+  - 1
+  - 2
+  - 4
+  - 6
+  max_new_tokens: 256
+  warmup_examples: 1

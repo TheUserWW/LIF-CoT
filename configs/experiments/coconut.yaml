@@ -1,0 +1,51 @@
+name: coconut-gpt2-sample
+backbone: gpt2
+seed: 1234
+precision: bf16
+gradient_checkpointing: false
+dataset:
+  source: datasets/source/gsm8k-icot
+  prepared: datasets/prepared/gsm8k-sample
+  candidate_pool: 8192
+  train_size: 128
+  valid_size: 12
+  test_size: 12
+  max_tokens: 192
+  max_steps: 8
+training:
+  batch_size: 1
+  gradient_accumulation: 4
+  lr: 5.0e-05
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  checkpoint_every: 10
+  log_every: 5
+phase1:
+  delta: 2
+  mixture: lexical
+  temperature: 0.05
+  coupled_strategy: B
+  teacher_updates: 40
+  student_updates: 30
+  emulator_updates: 40
+  coupled_updates: 20
+phase2:
+  implementation: official_coconut
+  strategy: A
+  lr: 1.0e-05
+  adapt_updates: 0
+  max_latent_stage: 3
+  c_thought: 2
+  updates_per_stage: 12
+  terminal_stage: true
+  reset_optimizer: true
+evaluation:
+  latent_steps:
+  - 0
+  - 1
+  - 2
+  - 4
+  - 6
+  max_new_tokens: 48
+  warmup_examples: 1
+experiment_kind: coconut

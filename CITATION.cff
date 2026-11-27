@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this software and the foundational papers listed in the README."
+title: "LIF-CoT: Layerwise Injection and Feedback for Continuous Reasoning"
+authors:
+  - family-names: Wang
+    given-names: Chenxi
+version: 0.1.0
+date-released: 2026-11-27
+url: "https://github.com/TheUserWW/LIF-CoT"
+repository-code: "https://github.com/TheUserWW/LIF-CoT"
+license: MIT

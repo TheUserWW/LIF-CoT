@@ -1,0 +1,50 @@
+{
+  "release": "LIF-CoT 0.1.0",
+  "validated_utc": "2026-11-27T22:52:58.866228+00:00",
+  "environment": {
+    "python": "3.12",
+    "torch": "2.7.1+cu128",
+    "transformers": "4.36.2"
+  },
+  "mechanism_tests": {
+    "passed": 32,
+    "skipped": 1,
+    "skipped_reason": "Optional full-benchmark self-grading data not included.",
+    "includes_cuda_six_latent_ABC_backward": true,
+    "includes_pinned_upstream_equivalence": true
+  },
+  "synthetic_end_to_end": {
+    "status": "PASS",
+    "phase1_stages": 4,
+    "phase2_stages": 3,
+    "frozen_parameter_check": "PASS",
+    "purpose": "execution validation, not an accuracy benchmark"
+  },
+  "package_install_and_outside_directory_cli": "PASS",
+  "public_api_import": "PASS",
+  "wheel_build_and_license_contents": "PASS",
+  "static_checks": "PASS",
+  "full_data_preparation": {
+    "status": "PASS",
+    "train": 6973,
+    "validation": 500,
+    "test": 1319,
+    "prepared_file_hashes_match_original_study": true
+  },
+  "computational_source_parity": {
+    "status": "PASS",
+    "modules": [
+      "models/hybrid.py",
+      "models/implicit.py",
+      "models/backbone.py",
+      "training/engine.py",
+      "training/phase1.py",
+      "training/phase2.py",
+      "data.py",
+      "runtime.py",
+      "cost.py"
+    ],
+    "official_coconut_byte_identical": true
+  },
+  "live_experiment_source_integrity": "PASS"
+}
