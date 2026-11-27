@@ -130,7 +130,7 @@ promise bitwise equivalence across different hardware or software environments.
 
 ## GSM8K
 
-Download the original, equation-only ICoT split, verify pinned hashes, and
+Download original examples, extract official equation annotations, verify pinned hashes, and
 prepare a small reproducible subset:
 
 ```bash
@@ -146,6 +146,12 @@ Different data sources must not be presented as the same experiment.
 
 The full-data preset uses 6973 original training questions, 500 held-out
 validation questions, and 1319 independent official test questions:
+
+The 2026-11-27 validity audit found that upstream `train_no_aug.txt` contains
+natural-language rationales. Version 2 extracts `<<equation>>` annotations from
+official GSM8K for every split. Earlier full-data runs that treated words as
+steps are invalid for the intended protocol and must be rerun in a fresh
+directory. The core model and training algorithm are unchanged.
 
 ```bash
 python scripts/prepare_gsm8k_research.py

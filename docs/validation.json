@@ -25,11 +25,22 @@
   "wheel_build_and_license_contents": "PASS",
   "static_checks": "PASS",
   "full_data_preparation": {
-    "status": "PASS",
+    "status": "PASS_V2",
     "train": 6973,
     "validation": 500,
     "test": 1319,
-    "prepared_file_hashes_match_original_study": true
+    "representation_version": 2,
+    "prepared_file_hashes": {
+      "train": "8b3de1280b85d12872e1d4697dd369f8beefea6be8ab7266a69400e7a0790a28",
+      "valid": "8fa71d1caef12e67c900e59f3c18378c473a7f93851251a5ea164930af51f3cb",
+      "test": "461165c7e1baf38e2884765c38586b96e69250c736e4f041d55061f2057cad7a"
+    },
+    "no_equation_annotation_counts": {
+      "train": 89,
+      "valid": 6,
+      "test": 18
+    },
+    "initial_v1_check_superseded": "Initial parity checked bytes, not rationale units. Audit found words-as-steps training and equation-only dev/test. Old full study invalidated; fresh full study required."
   },
   "computational_source_parity": {
     "status": "PASS",
@@ -46,5 +57,13 @@
     ],
     "official_coconut_byte_identical": true
   },
-  "live_experiment_source_integrity": "PASS"
+  "live_experiment_source_integrity": "PASS",
+  "validity_audit_20261127": {
+    "model_and_training_algorithm_changed": false,
+    "regression_tests_added": 4,
+    "release_cpu_tests_passed": 33,
+    "release_cpu_tests_skipped": 4,
+    "static_checks": "PASS",
+    "effectiveness_conclusion": "Not established. Existing pilot remains exploratory; corrected full-data comparison pending."
+  }
 }

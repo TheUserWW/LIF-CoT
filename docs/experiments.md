@@ -17,14 +17,26 @@ Phase 1 preserves the original space/EOS format; Phase 2 uses newline-separated
 remaining steps and explicit continuous-region markers.
 
 `scripts/fetch_gsm8k.py` verifies each pinned file's SHA-256. By default it uses
-the original training split, writing `train_no_aug.txt` and a matching
-`train.txt` for the small-subset loader. The optional `--augmented` flag selects
+the original training split. The pinned upstream `train_no_aug.txt` contains
+natural-language rationales; it must never be whitespace-split as equations.
+The script builds equation-only `train.txt` from official GSM8K annotations,
+excluding the 500 dev questions. The optional `--augmented` flag selects
 the much larger historical training pool instead. The two sources are not
 interchangeable experimental conditions.
 
 `scripts/prepare_gsm8k_research.py` cross-checks all original questions and
 answers against pinned official GSM8K files. It uses 6973 training, 500
 validation, and 1319 test examples, with no length-based example removal.
+Every split uses the same official `<<equation>>` annotations. The 89 / 6 / 18
+train / dev / test items without annotations are retained with zero rationale
+steps. The corrected output is `gsm8k-original-full-v2`.
+
+The November 27 validity audit found that the earlier v1 full-data preparation
+used natural-language words as training steps while dev/test used equations.
+That local full-data run was invalidated and stopped; its weights and logs
+cannot substantiate the intended controlled comparison. The earlier 128-item
+pilot used the augmented equation pool and is a separate exploratory condition.
+It is not replicated by the default original-only sample download.
 
 ## Presets
 

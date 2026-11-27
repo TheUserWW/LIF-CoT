@@ -2,11 +2,27 @@
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+OFFICIAL_REVISION = '3101c7d5072418e28b9008a6636bde82a006892c'
+OFFICIAL_TRAIN_SHA256 = '17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465'
+
+
+def original_equation_lines(raw, validation_questions):
+    """Preserve original-only membership and use the same units as dev/test."""
+    def normalize(text):
+        return ' '.join(text.split()).casefold()
+    for row in raw:
+        if normalize(row['question']) in validation_questions:
+            continue
+        rationale, answer = row['answer'].rsplit('####', 1)
+        steps = re.findall(r'<<[^<>]+>>', rationale)
+        question = ' '.join(row['question'].split())
+        yield question + '||' + ' '.join(steps) + ' #### ' + answer.strip() + '\n'
 
 
 def main():
@@ -43,10 +59,30 @@ def main():
             print(f'Verified: {name}')
         sources[name] = expected['sha256']
     if not args.augmented:
-        shutil.copyfile(target / 'train_no_aug.txt', target / 'train.txt')
+        # train_no_aug.txt contains natural language, unlike v1 valid/test.
+        # Obtain the equation annotations from the pinned original GSM8K JSON.
+        raw_file = target / 'official-train.jsonl'
+        if not raw_file.exists():
+            cache = ROOT / 'datasets/prepared/gsm8k-original-full-v1/official-train.jsonl'
+            if cache.exists():
+                shutil.copyfile(cache, raw_file)
+            else:
+                url = f'https://raw.githubusercontent.com/openai/grade-school-math/{OFFICIAL_REVISION}/grade_school_math/data/train.jsonl'
+                with urllib.request.urlopen(url, timeout=120) as response:
+                    raw_file.write_bytes(response.read())
+        assert hashlib.sha256(raw_file.read_bytes()).hexdigest() == OFFICIAL_TRAIN_SHA256
+        raw = [json.loads(line) for line in raw_file.read_text().splitlines()]
+        validation = {' '.join(line.split('||', 1)[0].split()).casefold()
+                      for line in (target / 'valid.txt').read_text().splitlines() if '||' in line}
+        lines = list(original_equation_lines(raw, validation))
+        assert len(raw) == 7473 and len(validation) == 500 and len(lines) == 6973
+        (target / 'train.txt').write_text(''.join(lines), encoding='utf-8')
+        sources['official-train.jsonl'] = OFFICIAL_TRAIN_SHA256
     (target / 'download-manifest.json').write_text(json.dumps({
         'revision': specification['revision'], 'augmented_training_pool': args.augmented,
-        'train_txt_source': 'train.txt' if args.augmented else 'train_no_aug.txt', 'sha256': sources}, indent=2) + '\n')
+        'train_txt_source': 'pinned_augmented_train' if args.augmented else 'official_equation_annotations_excluding_dev',
+        'generated_train_sha256': hashlib.sha256((target / 'train.txt').read_bytes()).hexdigest(),
+        'sha256': sources}, indent=2) + '\n')
     print('Data preparation complete. Downloaded datasets remain ignored by Git.')
 
 

@@ -6,7 +6,7 @@ scope: original_full_gsm8k_research_single_seed
 gradient_checkpointing: true
 dataset:
   source: datasets/source/gsm8k-icot
-  prepared: datasets/prepared/gsm8k-original-full-v1
+  prepared: datasets/prepared/gsm8k-original-full-v2
   source_mode: original_full
   candidate_pool: 0
   train_size: 0

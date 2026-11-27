@@ -6,6 +6,8 @@ No augmented examples and no token-length filtering are used.
 """
 import hashlib
 import json
+import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -15,8 +17,28 @@ from lif_cot.benchmark_data import fetch
 from lif_cot.data import encode_curriculum, encode_implicit, normalized_question, parse_official
 from lif_cot.runtime import tokenizer_for
 
-TARGET = ROOT / 'datasets/prepared/gsm8k-original-full-v1'
+TARGET = ROOT / 'datasets/prepared/gsm8k-original-full-v2'
 REVISION = '3101c7d5072418e28b9008a6636bde82a006892c'
+RAW_SHA256 = {
+    'train':'17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465',
+    'test':'3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14',
+}
+
+
+def equation_record(original, legacy, source_split, index):
+    """Use official equation annotations, never whitespace-split natural language.
+
+    Upstream train_no_aug.txt is natural language; valid/test are equations.
+    Items without equation annotations retain an empty rationale in every split.
+    """
+    answer = original['answer'].rsplit('####', 1)[1].strip()
+    assert legacy['answer'].replace(',', '') == answer.replace(',', '')
+    steps = re.findall(r'<<[^<>]+>>', original['answer'].rsplit('####', 1)[0])
+    if source_split == 'test' or legacy.get('is_validation'):
+        assert legacy['steps'] == steps, ('Official/ICoT equations differ', source_split, index)
+    return dict(legacy, question=original['question'], answer=answer, steps=steps,
+                id=f'{source_split}/{index}', original_solution=original['answer'],
+                source_split=source_split)
 
 
 def main():
@@ -28,7 +50,12 @@ def main():
     for split, url in urls.items():
         file = TARGET / f'official-{split}.jsonl'
         if not file.exists():
-            file.write_bytes(fetch(url))
+            cache = TARGET.parent / 'gsm8k-original-full-v1' / file.name
+            if cache.exists():
+                shutil.copyfile(cache, file)
+            else:
+                file.write_bytes(fetch(url))
+        assert hashlib.sha256(file.read_bytes()).hexdigest() == RAW_SHA256[split], ('Raw source hash mismatch', split)
         with file.open() as source:
             raw[split] = [json.loads(line) for line in source if line.strip()]
     assert len(raw['train']) == 7473 and len(raw['test']) == 1319
@@ -40,6 +67,7 @@ def main():
             key = normalized_question(record['question'])
             if split == 'valid':
                 valid_questions.add(key)
+                record['is_validation'] = True
             if key in legacy:
                 assert legacy[key]['answer'] == record['answer'], key
                 duplicate_count += 1
@@ -51,11 +79,9 @@ def main():
         for index, original in enumerate(rows):
             key = normalized_question(original['question'])
             assert key in legacy, ('missing original item', source_split, index)
-            row = dict(legacy[key])
-            answer = original['answer'].rsplit('####', 1)[1].strip()
-            assert row['answer'].replace(',', '') == answer.replace(',', ''), (source_split, index)
-            row.update(question=original['question'], answer=answer, id=f'{source_split}/{index}',
-                       original_solution=original['answer'], source_split=source_split)
+            reference = dict(legacy[key], is_validation=key in valid_questions)
+            row = equation_record(original, reference, source_split, index)
+            row.pop('is_validation', None)
             split = 'test' if source_split == 'test' else ('valid' if key in valid_questions else 'train')
             records[split].append(row)
     assert {key:len(value) for key,value in records.items()} == {'train':6973,'valid':500,'test':1319}
@@ -84,10 +110,13 @@ def main():
         file.write_text(''.join(json.dumps(row,ensure_ascii=True)+'\n' for row in rows),encoding='utf-8')
     selection = {'source':'datasets/source/gsm8k-icot','prepared':str(TARGET.relative_to(ROOT)),
                  'source_mode':'original_full','candidate_pool':0,'train_size':0,'valid_size':0,'test_size':0,
-                 'max_tokens':1024,'max_steps':256}
+                 'max_tokens':1024,'max_steps':256,
+                 'representation':'official_annotated_equations_v2'}
     manifest = {'source':str(upstream), 'seed':1234, 'selection_config':selection,
                 'scope':'All 7473 original training items: 6973 optimization, 500 held-out validation; 1319 official test items.',
-                'step_definition':'Equation-only steps from original ICoT 2023 v1; shared by all five systems.',
+                'step_definition':'One official <<equation>> annotation per step in every split; matches ICoT-v1 dev/test. No annotation means zero steps.',
+                'representation_version':2,
+                'no_equation_annotation_counts':{split:sum(not row['steps'] for row in rows) for split,rows in records.items()},
                 'revision':REVISION,'urls':urls,'no_augmented_examples':True,'length_filtering':False,
                 'jsonl_encoding':'ASCII-escaped JSON strings; original Unicode preserved after JSON decoding',
                 'duplicate_legacy_rows_ignored':duplicate_count,'lengths':lengths,'splits':{}}
